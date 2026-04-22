@@ -1,0 +1,808 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pushpanjali Sharma — AI/ML Portfolio</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #0a0e17;
+  --surface: #111827;
+  --card: #161f2e;
+  --border: rgba(99,179,237,0.12);
+  --accent: #63b3ed;
+  --accent2: #76e4a7;
+  --accent3: #f6ad55;
+  --text: #e2e8f0;
+  --muted: #94a3b8;
+  --dim: #4a5568;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: 'DM Sans', sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.7;
+  overflow-x: hidden;
+}
+
+/* ── NOISE TEXTURE OVERLAY ── */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+  pointer-events: none;
+  z-index: 0;
+  opacity: 0.4;
+}
+
+/* ── GLOW ORBS ── */
+.orb {
+  position: fixed;
+  border-radius: 50%;
+  filter: blur(80px);
+  pointer-events: none;
+  z-index: 0;
+  opacity: 0.12;
+}
+.orb1 { width: 500px; height: 500px; background: #63b3ed; top: -100px; left: -100px; }
+.orb2 { width: 400px; height: 400px; background: #76e4a7; bottom: 10%; right: -80px; }
+.orb3 { width: 300px; height: 300px; background: #f6ad55; top: 40%; left: 30%; }
+
+/* ── NAV ── */
+nav {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  z-index: 100;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1.1rem 2.5rem;
+  background: rgba(10,14,23,0.85);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--border);
+}
+.nav-logo {
+  font-family: 'DM Serif Display', serif;
+  font-size: 1.1rem;
+  color: var(--accent);
+  letter-spacing: 0.02em;
+}
+.nav-links { display: flex; gap: 2rem; }
+.nav-links a {
+  font-size: 0.82rem;
+  font-weight: 500;
+  color: var(--muted);
+  text-decoration: none;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  transition: color 0.2s;
+}
+.nav-links a:hover { color: var(--accent); }
+
+/* ── SECTIONS ── */
+section {
+  position: relative;
+  z-index: 1;
+  padding: 5rem 2rem;
+  max-width: 860px;
+  margin: 0 auto;
+}
+
+/* ── HERO ── */
+#hero {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding-top: 6rem;
+  max-width: 900px;
+}
+
+.hero-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--accent2);
+  margin-bottom: 1.5rem;
+  opacity: 0;
+  animation: fadeUp 0.6s ease forwards 0.1s;
+}
+.hero-eyebrow::before {
+  content: '';
+  display: block;
+  width: 28px; height: 1px;
+  background: var(--accent2);
+}
+
+h1 {
+  font-family: 'DM Serif Display', serif;
+  font-size: clamp(2.8rem, 7vw, 5rem);
+  line-height: 1.08;
+  color: #fff;
+  margin-bottom: 0.3rem;
+  opacity: 0;
+  animation: fadeUp 0.7s ease forwards 0.2s;
+}
+h1 .accent-name { color: var(--accent); }
+h1 em {
+  font-style: italic;
+  color: var(--muted);
+  font-size: 0.65em;
+}
+
+.hero-tagline {
+  font-size: 1.05rem;
+  color: var(--muted);
+  max-width: 560px;
+  margin: 1.4rem 0 2.2rem;
+  opacity: 0;
+  animation: fadeUp 0.7s ease forwards 0.35s;
+}
+.hero-tagline strong { color: var(--accent2); font-weight: 500; }
+
+.hero-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 2.4rem;
+  opacity: 0;
+  animation: fadeUp 0.7s ease forwards 0.45s;
+}
+.pill {
+  font-size: 0.75rem;
+  font-weight: 500;
+  padding: 5px 14px;
+  border-radius: 100px;
+  border: 1px solid var(--border);
+  color: var(--muted);
+  background: rgba(255,255,255,0.03);
+  letter-spacing: 0.03em;
+}
+.pill.hi { border-color: rgba(99,179,237,0.35); color: var(--accent); background: rgba(99,179,237,0.08); }
+
+.hero-cta {
+  display: flex;
+  gap: 14px;
+  flex-wrap: wrap;
+  opacity: 0;
+  animation: fadeUp 0.7s ease forwards 0.55s;
+}
+.btn-primary {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 24px;
+  background: var(--accent);
+  color: #0a0e17;
+  border-radius: 8px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  text-decoration: none;
+  letter-spacing: 0.02em;
+  transition: all 0.2s;
+}
+.btn-primary:hover { background: #90cdf4; transform: translateY(-2px); }
+.btn-outline {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 24px;
+  border: 1px solid var(--border);
+  color: var(--muted);
+  border-radius: 8px;
+  font-size: 0.85rem;
+  font-weight: 500;
+  text-decoration: none;
+  transition: all 0.2s;
+}
+.btn-outline:hover { border-color: var(--accent); color: var(--accent); transform: translateY(-2px); }
+
+/* ── SECTION HEADERS ── */
+.sec-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--accent3);
+  margin-bottom: 0.7rem;
+}
+.sec-label::before {
+  content: '';
+  display: block;
+  width: 20px; height: 1px;
+  background: var(--accent3);
+}
+h2 {
+  font-family: 'DM Serif Display', serif;
+  font-size: clamp(1.7rem, 4vw, 2.4rem);
+  color: #fff;
+  margin-bottom: 2.5rem;
+  line-height: 1.2;
+}
+
+/* ── ABOUT ── */
+.about-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+  margin-top: 2rem;
+}
+@media (max-width: 600px) { .about-grid { grid-template-columns: 1fr; } }
+
+.about-card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 1.3rem 1.5rem;
+  transition: border-color 0.2s, transform 0.2s;
+}
+.about-card:hover { border-color: rgba(99,179,237,0.3); transform: translateY(-3px); }
+.about-card .icon { font-size: 1.5rem; margin-bottom: 0.7rem; }
+.about-card h3 { font-size: 0.9rem; font-weight: 600; color: var(--accent); margin-bottom: 0.4rem; }
+.about-card p { font-size: 0.84rem; color: var(--muted); line-height: 1.65; }
+
+.about-bio {
+  font-size: 1rem;
+  color: var(--muted);
+  line-height: 1.8;
+  margin-bottom: 1rem;
+}
+.about-bio strong { color: var(--text); font-weight: 500; }
+
+/* ── EXPERIENCE ── */
+.exp-item {
+  display: grid;
+  grid-template-columns: 110px 1fr;
+  gap: 1.5rem;
+  margin-bottom: 2.5rem;
+  position: relative;
+}
+@media (max-width: 500px) { .exp-item { grid-template-columns: 1fr; gap: 0.5rem; } }
+
+.exp-date {
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--dim);
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  padding-top: 4px;
+  text-align: right;
+}
+@media (max-width: 500px) { .exp-date { text-align: left; } }
+
+.exp-content {
+  border-left: 1px solid var(--border);
+  padding-left: 1.5rem;
+  padding-bottom: 0.5rem;
+}
+.exp-content::before {
+  content: '';
+  position: absolute;
+  left: 110px;
+  top: 6px;
+  width: 8px; height: 8px;
+  border-radius: 50%;
+  background: var(--accent);
+  border: 2px solid var(--bg);
+  margin-left: calc(1.5rem - 4px);
+  transform: translateX(-50%);
+}
+@media (max-width: 500px) { .exp-content::before { display: none; } .exp-content { border-left: none; padding-left: 0; } }
+
+.exp-title { font-size: 1rem; font-weight: 600; color: #fff; margin-bottom: 2px; }
+.exp-company { font-size: 0.82rem; color: var(--accent2); font-weight: 500; margin-bottom: 0.7rem; }
+.exp-bullets { list-style: none; padding: 0; }
+.exp-bullets li {
+  font-size: 0.85rem;
+  color: var(--muted);
+  padding: 3px 0;
+  padding-left: 14px;
+  position: relative;
+  line-height: 1.6;
+}
+.exp-bullets li::before {
+  content: '›';
+  position: absolute;
+  left: 0;
+  color: var(--accent);
+  font-weight: 700;
+}
+
+/* ── PROJECTS ── */
+.projects-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 16px;
+}
+
+.proj-card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 1.5rem;
+  transition: all 0.25s;
+  position: relative;
+  overflow: hidden;
+}
+.proj-card::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 2px;
+  opacity: 0;
+  transition: opacity 0.25s;
+}
+.proj-card.blue::before { background: linear-gradient(90deg, var(--accent), transparent); }
+.proj-card.green::before { background: linear-gradient(90deg, var(--accent2), transparent); }
+.proj-card.amber::before { background: linear-gradient(90deg, var(--accent3), transparent); }
+.proj-card:hover { transform: translateY(-4px); border-color: rgba(99,179,237,0.25); }
+.proj-card:hover::before { opacity: 1; }
+
+.proj-icon { font-size: 1.8rem; margin-bottom: 1rem; }
+.proj-title { font-size: 1rem; font-weight: 600; color: #fff; margin-bottom: 0.5rem; }
+.proj-desc { font-size: 0.83rem; color: var(--muted); line-height: 1.65; margin-bottom: 1rem; }
+.proj-tags { display: flex; flex-wrap: wrap; gap: 6px; }
+.proj-tag {
+  font-size: 0.7rem;
+  font-weight: 600;
+  padding: 3px 10px;
+  border-radius: 100px;
+  letter-spacing: 0.04em;
+}
+.pt-blue { background: rgba(99,179,237,0.1); color: var(--accent); border: 1px solid rgba(99,179,237,0.2); }
+.pt-green { background: rgba(118,228,167,0.1); color: var(--accent2); border: 1px solid rgba(118,228,167,0.2); }
+.pt-amber { background: rgba(246,173,85,0.1); color: var(--accent3); border: 1px solid rgba(246,173,85,0.2); }
+
+/* ── SKILLS ── */
+.skills-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 14px;
+}
+.skill-group {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 1.2rem 1.4rem;
+}
+.skill-group h3 {
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  margin-bottom: 0.9rem;
+}
+.sg-blue h3 { color: var(--accent); }
+.sg-green h3 { color: var(--accent2); }
+.sg-amber h3 { color: var(--accent3); }
+.sg-pink h3 { color: #f687b3; }
+.sg-purple h3 { color: #b794f4; }
+
+.skill-list { list-style: none; }
+.skill-list li {
+  font-size: 0.82rem;
+  color: var(--muted);
+  padding: 3px 0;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+.skill-list li::before {
+  content: '';
+  width: 4px; height: 4px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+.sg-blue .skill-list li::before { background: var(--accent); }
+.sg-green .skill-list li::before { background: var(--accent2); }
+.sg-amber .skill-list li::before { background: var(--accent3); }
+.sg-pink .skill-list li::before { background: #f687b3; }
+.sg-purple .skill-list li::before { background: #b794f4; }
+
+/* ── ETHARA SECTION ── */
+#ethara {
+  background: linear-gradient(135deg, rgba(99,179,237,0.05), rgba(118,228,167,0.05));
+  border: 1px solid rgba(99,179,237,0.15);
+  border-radius: 20px;
+  padding: 3rem 2.5rem;
+  max-width: 860px;
+  margin: 0 auto 5rem;
+  position: relative;
+  z-index: 1;
+}
+.ethara-header {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 1.5rem;
+}
+.ethara-logo-text {
+  font-family: 'DM Serif Display', serif;
+  font-size: 1.6rem;
+  color: var(--accent);
+}
+.ethara-body { font-size: 0.9rem; color: var(--muted); line-height: 1.75; margin-bottom: 1.5rem; }
+.ethara-body strong { color: var(--text); }
+.why-list { list-style: none; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+@media (max-width: 550px) { .why-list { grid-template-columns: 1fr; } }
+.why-list li {
+  background: rgba(255,255,255,0.03);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 10px 14px;
+  font-size: 0.82rem;
+  color: var(--muted);
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  line-height: 1.5;
+}
+.why-list li span { color: var(--accent2); font-size: 1rem; flex-shrink: 0; margin-top: 1px; }
+
+/* ── CONTACT ── */
+.contact-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 12px;
+  margin-top: 1.5rem;
+}
+.contact-item {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 1rem 1.2rem;
+  text-decoration: none;
+  transition: all 0.2s;
+}
+.contact-item:hover { border-color: var(--accent); transform: translateY(-2px); }
+.contact-label { font-size: 0.7rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--dim); margin-bottom: 4px; }
+.contact-val { font-size: 0.85rem; color: var(--accent); font-weight: 500; }
+
+/* ── FOOTER ── */
+footer {
+  text-align: center;
+  padding: 2rem;
+  font-size: 0.78rem;
+  color: var(--dim);
+  border-top: 1px solid var(--border);
+  position: relative;
+  z-index: 1;
+}
+
+/* ── DIVIDER ── */
+.section-divider {
+  height: 1px;
+  background: var(--border);
+  max-width: 860px;
+  margin: 0 auto;
+  position: relative;
+  z-index: 1;
+}
+
+/* ── ANIMATIONS ── */
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(20px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+.reveal {
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity 0.6s ease, transform 0.6s ease;
+}
+.reveal.visible { opacity: 1; transform: translateY(0); }
+</style>
+</head>
+<body>
+
+<div class="orb orb1"></div>
+<div class="orb orb2"></div>
+<div class="orb orb3"></div>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">PS — Portfolio</div>
+  <div class="nav-links">
+    <a href="#about">About</a>
+    <a href="#experience">Experience</a>
+    <a href="#projects">Projects</a>
+    <a href="#skills">Skills</a>
+    <a href="#contact">Contact</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-eyebrow">AI & Machine Learning Engineer</div>
+  <h1>
+    <span class="accent-name">Pushpanjali</span><br>
+    Sharma
+  </h1>
+  <p class="hero-tagline">
+    Final-year B.Tech student building <strong>real-world AI systems</strong> — from NLP and Computer Vision to generative AI. Currently interning at <strong>IBM</strong>.
+  </p>
+  <div class="hero-pills">
+    <span class="pill hi">Python</span>
+    <span class="pill hi">NLP</span>
+    <span class="pill hi">CNN</span>
+    <span class="pill hi">Hugging Face</span>
+    <span class="pill">Scikit-learn</span>
+    <span class="pill">TensorFlow</span>
+    <span class="pill">OpenCV</span>
+    <span class="pill">Prompt Engineering</span>
+    <span class="pill">LLM Fine-tuning</span>
+  </div>
+  <div class="hero-cta">
+    <a href="#ethara" class="btn-primary">View Ethara.AI Fit →</a>
+    <a href="#projects" class="btn-outline">See Projects</a>
+  </div>
+</section>
+
+<div class="section-divider"></div>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="sec-label">About Me</div>
+  <h2>Who I am</h2>
+  <p class="about-bio reveal">
+    I'm <strong>Pushpanjali Sharma</strong>, a final-year B.Tech student in <strong>AI & Machine Learning</strong> at Moradabad Institute of Technology (AKTU). I bridge the gap between academic AI theory and real-world deployment — from training CNNs on custom datasets to building and shipping NLP tools during my internship at <strong>IBM</strong>.
+  </p>
+  <p class="about-bio reveal">
+    I'm passionate about <strong>data quality, annotation pipelines, and building AI systems that actually work</strong>. The kind of work Ethara.AI does — creating high-quality, domain-specific datasets for LLM fine-tuning — is exactly what excites me most.
+  </p>
+  <div class="about-grid">
+    <div class="about-card reveal">
+      <div class="icon">🎓</div>
+      <h3>Education</h3>
+      <p>B.Tech CS (AI & ML) · MIT Moradabad · AKTU · 2022–2026</p>
+    </div>
+    <div class="about-card reveal">
+      <div class="icon">🏢</div>
+      <h3>Experience</h3>
+      <p>AI Intern @ IBM (Remote) · Generative AI & NLP · 2024–Present</p>
+    </div>
+    <div class="about-card reveal">
+      <div class="icon">📍</div>
+      <h3>Location</h3>
+      <p>Moradabad, Uttar Pradesh, India · Open to remote & hybrid roles</p>
+    </div>
+    <div class="about-card reveal">
+      <div class="icon">🔬</div>
+      <h3>Research</h3>
+      <p>IEEE-style presenter · Driver Fatigue Monitoring using CNN · MIT Moradabad</p>
+    </div>
+  </div>
+</section>
+
+<div class="section-divider"></div>
+
+<!-- EXPERIENCE -->
+<section id="experience">
+  <div class="sec-label">Experience</div>
+  <h2>Where I've worked</h2>
+
+  <div class="exp-item reveal">
+    <div class="exp-date">Jun 2024 — Present</div>
+    <div class="exp-content">
+      <div class="exp-title">AI Intern</div>
+      <div class="exp-company">IBM · Remote</div>
+      <ul class="exp-bullets">
+        <li>Built an NLP-based social media caption generator using Hugging Face Transformers, deployed via Gradio for real-world use.</li>
+        <li>Applied prompt engineering to optimise generative output quality across content categories — directly relevant to LLM dataset work.</li>
+        <li>Worked across the full generative AI pipeline: model selection, fine-tuning, evaluation, and deployment.</li>
+        <li>Maintained structured documentation and communicated outcomes to IBM supervisors throughout.</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="exp-item reveal">
+    <div class="exp-date">2024</div>
+    <div class="exp-content">
+      <div class="exp-title">Academic Conference Presenter</div>
+      <div class="exp-company">MIT Moradabad · IEEE-style Event</div>
+      <ul class="exp-bullets">
+        <li>Presented research on Driver Fatigue Monitoring using CNN to a technical audience.</li>
+        <li>Explained model architecture, dataset construction, and evaluation results clearly.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<div class="section-divider"></div>
+
+<!-- PROJECTS -->
+<section id="projects">
+  <div class="sec-label">Projects</div>
+  <h2>What I've built</h2>
+  <div class="projects-grid">
+
+    <div class="proj-card blue reveal">
+      <div class="proj-icon">👁️</div>
+      <div class="proj-title">Driver Drowsiness Detection</div>
+      <div class="proj-desc">Real-time fatigue monitoring system using CNN and OpenCV. Detects eye closure and yawning patterns from webcam feed to trigger instant driver alerts. Presented at IEEE-style conference.</div>
+      <div class="proj-tags">
+        <span class="proj-tag pt-blue">CNN</span>
+        <span class="proj-tag pt-blue">OpenCV</span>
+        <span class="proj-tag pt-blue">TensorFlow</span>
+        <span class="proj-tag pt-blue">Computer Vision</span>
+      </div>
+    </div>
+
+    <div class="proj-card green reveal">
+      <div class="proj-icon">💬</div>
+      <div class="proj-title">AI Caption Generator</div>
+      <div class="proj-desc">NLP-based social media caption generator using pre-trained transformer models. Built during IBM internship. Features Gradio UI for non-technical users. Improved via iterative prompt engineering.</div>
+      <div class="proj-tags">
+        <span class="proj-tag pt-green">NLP</span>
+        <span class="proj-tag pt-green">Hugging Face</span>
+        <span class="proj-tag pt-green">Transformers</span>
+        <span class="proj-tag pt-green">Gradio</span>
+      </div>
+    </div>
+
+    <div class="proj-card amber reveal">
+      <div class="proj-icon">🔍</div>
+      <div class="proj-title">Payment Fraud Detection</div>
+      <div class="proj-desc">ML pipeline to classify fraudulent transactions from imbalanced financial data. Applied SMOTE, Random Forest and Logistic Regression. Evaluated with ROC-AUC and confusion matrix.</div>
+      <div class="proj-tags">
+        <span class="proj-tag pt-amber">Scikit-learn</span>
+        <span class="proj-tag pt-amber">Pandas</span>
+        <span class="proj-tag pt-amber">Random Forest</span>
+        <span class="proj-tag pt-amber">SMOTE</span>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<div class="section-divider"></div>
+
+<!-- SKILLS -->
+<section id="skills">
+  <div class="sec-label">Skills</div>
+  <h2>What I know</h2>
+  <div class="skills-grid">
+    <div class="skill-group sg-blue reveal">
+      <h3>AI / ML</h3>
+      <ul class="skill-list">
+        <li>Python</li>
+        <li>TensorFlow / Keras</li>
+        <li>Scikit-learn</li>
+        <li>CNN / Computer Vision</li>
+        <li>OpenCV</li>
+        <li>Pandas / NumPy</li>
+      </ul>
+    </div>
+    <div class="skill-group sg-green reveal">
+      <h3>NLP & LLM</h3>
+      <ul class="skill-list">
+        <li>Hugging Face Transformers</li>
+        <li>Prompt Engineering</li>
+        <li>Text Classification</li>
+        <li>Fine-tuning</li>
+        <li>Gradio</li>
+        <li>Dataset Curation</li>
+      </ul>
+    </div>
+    <div class="skill-group sg-amber reveal">
+      <h3>Data & Tools</h3>
+      <ul class="skill-list">
+        <li>Jupyter Notebook</li>
+        <li>Google Colab</li>
+        <li>Git / GitHub</li>
+        <li>MongoDB</li>
+        <li>MySQL</li>
+        <li>VS Code</li>
+      </ul>
+    </div>
+    <div class="skill-group sg-pink reveal">
+      <h3>Frontend</h3>
+      <ul class="skill-list">
+        <li>HTML5 / CSS3</li>
+        <li>JavaScript</li>
+        <li>Bootstrap</li>
+      </ul>
+    </div>
+    <div class="skill-group sg-purple reveal">
+      <h3>Soft Skills</h3>
+      <ul class="skill-list">
+        <li>Technical Documentation</li>
+        <li>Research Presentation</li>
+        <li>English & Hindi (Fluent)</li>
+        <li>Remote Collaboration</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<div class="section-divider"></div>
+
+<!-- ETHARA FIT -->
+<section id="ethara" style="padding: 0; margin-bottom: 0;">
+  <div id="ethara" style="background:linear-gradient(135deg,rgba(99,179,237,0.06),rgba(118,228,167,0.06));border:1px solid rgba(99,179,237,0.18);border-radius:20px;padding:3rem 2.5rem;max-width:860px;margin:5rem auto;position:relative;z-index:1;">
+    <div class="ethara-header">
+      <div style="width:40px;height:40px;border-radius:50%;background:rgba(99,179,237,0.15);display:flex;align-items:center;justify-content:center;font-size:1.2rem;">🤖</div>
+      <div class="ethara-logo-text">Why Ethara.AI?</div>
+    </div>
+    <p class="ethara-body">
+      Ethara.AI builds <strong>high-quality, domain-specific datasets for LLM fine-tuning</strong>. This is exactly the intersection I care most about — the point where careful data curation meets real AI capability. During my IBM internship, I worked directly with generative AI pipelines and <strong>prompt engineering for language models</strong>, which gave me deep appreciation for how dataset quality shapes model behaviour.
+    </p>
+    <p class="ethara-body">
+      I understand that building good LLM datasets requires <strong>domain knowledge, annotation consistency, and an eye for subtle quality signals</strong> — skills I've developed across my projects and internship. I'm ready to contribute from day one.
+    </p>
+    <ul class="why-list reveal">
+      <li><span>✦</span> <div><strong style="color:#e2e8f0;">Hands-on NLP & LLM experience</strong><br>Built and fine-tuned transformer models at IBM</div></li>
+      <li><span>✦</span> <div><strong style="color:#e2e8f0;">Prompt engineering skills</strong><br>Optimised generative outputs iteratively</div></li>
+      <li><span>✦</span> <div><strong style="color:#e2e8f0;">Data pipeline experience</strong><br>Cleaned, preprocessed, and structured ML datasets</div></li>
+      <li><span>✦</span> <div><strong style="color:#e2e8f0;">Research presentation</strong><br>Presented technical work at conference level</div></li>
+      <li><span>✦</span> <div><strong style="color:#e2e8f0;">Bilingual advantage</strong><br>English & Hindi — useful for Indian domain datasets</div></li>
+      <li><span>✦</span> <div><strong style="color:#e2e8f0;">Quick, structured learner</strong><br>Self-driven with strong documentation habits</div></li>
+    </ul>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="sec-label">Contact</div>
+  <h2>Let's connect</h2>
+  <p class="reveal" style="color:var(--muted);font-size:0.9rem;margin-bottom:0.5rem;">Open to AI/ML roles, data annotation projects, and LLM dataset work.</p>
+  <div class="contact-grid">
+    <a class="contact-item reveal" href="mailto:pushpanjalisharma796@gmail.com">
+      <div class="contact-label">Email</div>
+      <div class="contact-val">pushpanjalisharma796@gmail.com</div>
+    </a>
+    <a class="contact-item reveal" href="tel:8126588127">
+      <div class="contact-label">Phone</div>
+      <div class="contact-val">+91 81265 88127</div>
+    </a>
+    <a class="contact-item reveal" href="https://linkedin.com/in/pushpanjali-sharma-a02a6624b" target="_blank">
+      <div class="contact-label">LinkedIn</div>
+      <div class="contact-val">pushpanjali-sharma</div>
+    </a>
+    <a class="contact-item reveal" href="https://github.com/rakhi812" target="_blank">
+      <div class="contact-label">GitHub</div>
+      <div class="contact-val">pushpanjali-sharma</div>
+    </a>
+  </div>
+</section>
+
+<footer>
+  <p>Pushpanjali Sharma · AI & ML Engineer · Moradabad, India · 2025</p>
+</footer>
+
+<script>
+// Scroll reveal
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      e.target.classList.add('visible');
+      observer.unobserve(e.target);
+    }
+  });
+}, { threshold: 0.1 });
+document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+// Stagger children
+document.querySelectorAll('.about-grid, .projects-grid, .skills-grid, .contact-grid, .why-list').forEach(parent => {
+  [...parent.children].forEach((child, i) => {
+    if (child.classList.contains('reveal')) {
+      child.style.transitionDelay = (i * 0.08) + 's';
+    }
+  });
+});
+</script>
+</body>
+</html>
